@@ -14,7 +14,7 @@ body { font-family: 'Noto Sans', sans-serif; }
 .publication-links .icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .publication-links .resource-pending { opacity: 1; cursor: default; }
 .preview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
-.preview-grid video { display: block; width: 100%; border: 1px solid #bbb; border-radius: 10px; }
+.preview-grid video { display: block; width: 100%; height: auto; border: 1px solid #bbb; border-radius: 10px; }
 .preview-grid figcaption { margin-top: .5rem; }
 .method-section { padding-top: 20px; }
 .paper-figure { margin: 0; }
@@ -59,3 +59,31 @@ body { font-family: 'Noto Sans', sans-serif; }
 @media screen and (max-width: 1024px) { .preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (max-width: 600px) { .preview-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Synthetic prediction and real-scan transfer share the experiment layout. */
+.experiment-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin: 0 0 3rem; }
+.experiment-nav a { padding: .55rem 1.1rem; border: 1px solid #d8d8d8; border-radius: 999px; color: #363636; background: #fafafa; }
+.experiment-nav a:hover { background: #f0f0f0; border-color: #aaa; }
+.experiment-section { scroll-margin-top: 2rem; }
+.experiment-section + .experiment-section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #ddd; }
+.experiment-heading.title { margin-bottom: 2.5rem; font-size: 1.75rem; line-height: 1.3; }
+.real-comparison-video { aspect-ratio: 2616 / 720; height: auto; }
+@media screen and (max-width: 600px) {
+ .experiment-heading.title { font-size: 1.4rem; }
+ .experiment-section + .experiment-section { margin-top: 3rem; padding-top: 2.5rem; }
+}
+
+#analysis { min-height: 100vh; }
+#analysis > .container { max-width: 1440px; }
+.long-horizon-video { aspect-ratio: auto; height: auto; }
+.analysis-details { max-width: 960px; margin: 4rem auto 0; }
+#long-horizon { margin-top: 2.5rem; }
+
+.comparison-video.native-aspect { aspect-ratio: auto; height: auto; }
+
+#quantitative-comparisons { max-width: 960px; margin-left: auto; margin-right: auto; }
+#quantitative-comparisons .paper-table + .paper-table { margin-top: 3rem; }
+#planning > .container { max-width: 1440px; }
+.planning-figure { max-width: 960px; margin: 2rem auto 0; }
+.planning-example { margin-top: 3rem; }
+.planning-video { display: block; width: 100%; min-width: 1152px; height: auto; }

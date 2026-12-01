@@ -2,14 +2,14 @@
 
 Project website: https://ultraworld-project.github.io/
 
-Static website containing the displayed figures, table screenshots, 17 comparison videos, four opening previews, and the AsMap animation. The Paper button links to the published PDF at `assets/UltraWorld.pdf`. The arXiv link is coming soon; research code will be available after review.
+This independent public site includes the latest abstract, method figures, synthetic and zero-shot video comparisons, quantitative tables, long-horizon analysis, and planning application. Author information and Paper/arXiv links are retained from this repository's public version. The Paper button links to `assets/UltraWorld.pdf`.
 
 ## Development
 
-Edit `index.html`, `style.css`, `app.js`, or the displayed media in `assets/`. No build is required. Preview with `python3 -m http.server 8765 --bind 127.0.0.1`.
+Edit `index.html`, `style.css`, `app.js`, or the media in `assets/`. No build is required. Preview with `python3 -m http.server 8768 --bind 127.0.0.1`.
 
-GitHub Pages publishes the repository root on the `main` branch. Commit and push changes to update the website. Only the explicitly selected paper PDF is included; keep other manuscripts and unrelated research files out of this repository.
+GitHub Pages publishes the repository root on the `main` branch. Commit and push to this repository to update https://ultraworld-project.github.io/ independently of the original anonymous project page.
 
 ## Attribution
 
-The layout uses styles from Astra and Bulma. Third-party stylesheet and font license notices are retained in `assets/vendor/`. Tables are screenshots from the paper, with link annotations hidden.
+The layout uses styles from Astra and Bulma. Third-party stylesheet and font license notices are retained in `assets/vendor/`.

@@ -25,7 +25,7 @@
   document.querySelectorAll('.operation-group').forEach(group => {
     const slides = [...group.querySelectorAll('.experiment-clip')];
     if (slides.length < 2) return;
-    const label = group.querySelector('h3').textContent;
+    const label = group.querySelector('h3, h4').textContent;
     const stage = document.createElement('div');
     stage.className = 'case-carousel';
     stage.setAttribute('role', 'region');
@@ -92,17 +92,15 @@
     next.addEventListener('click', () => select(current + 1));
   });
   for (const video of videos) {
-    if (video.matches('.comparison-video')) {
-      // Keep the final frame on screen before beginning the next loop.
-      video.loop = false;
-      video.addEventListener('ended', () => {
-        cancelRestart(video);
-        restartTimers.set(video, setTimeout(() => {
-          restartTimers.delete(video);
-          playIfVisible(video);
-        }, 800));
-      });
-    }
+    // Keep the final frame on screen before beginning the next loop.
+    video.loop = false;
+    video.addEventListener('ended', () => {
+      cancelRestart(video);
+      restartTimers.set(video, setTimeout(() => {
+        restartTimers.delete(video);
+        playIfVisible(video);
+      }, 800));
+    });
     video.addEventListener('pause', () => {
       if (automaticPauses.has(video)) automaticPauses.delete(video);
       else if (!video.ended) userPaused.add(video);
@@ -129,27 +127,27 @@
   document.addEventListener('visibilitychange', () => {
     videos.forEach(video => document.hidden ? pause(video) : playIfVisible(video));
   });
-  document.querySelector('#copy-citation').addEventListener('click', async () => {
-    const citation = document.querySelector('#bibtex').textContent;
-    const status = document.querySelector('#copy-status');
-    try {
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(citation);
-      else {
-        const field = document.createElement('textarea');
-        field.value = citation;
-        field.style.cssText = 'position:fixed;left:-9999px';
-        document.body.append(field); field.select();
-        const copied = document.execCommand('copy'); field.remove();
-        if (!copied) throw new Error('Copy unavailable');
-      }
-      status.textContent = 'Citation copied to clipboard.';
-      document.querySelector('#copy-citation').focus();
-    } catch {
-      const selection = window.getSelection();
-      const range = document.createRange();
-      range.selectNodeContents(document.querySelector('#bibtex'));
-      selection.removeAllRanges(); selection.addRange(range);
-      status.textContent = 'Citation selected. Press Ctrl+C (or Command+C) to copy.';
-    }
-  });
+
+  // Native fragment scrolling can start before the carousels and fonts settle.
+  // Align once after initial layout, without pulling back a user who moved on.
+  const initialHash = window.location.hash;
+  if (initialHash) {
+    let userInteracted = false;
+    const cancelAlignment = () => { userInteracted = true; };
+    const interactionEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    interactionEvents.forEach(type => window.addEventListener(type, cancelAlignment, {passive: true}));
+    const pageLoaded = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise(resolve => window.addEventListener('load', resolve, {once: true}));
+    Promise.all([pageLoaded, document.fonts.ready]).then(() => {
+      requestAnimationFrame(() => {
+        interactionEvents.forEach(type => window.removeEventListener(type, cancelAlignment));
+        if (userInteracted || window.location.hash !== initialHash) return;
+        let targetId;
+        try { targetId = decodeURIComponent(initialHash.slice(1)); }
+        catch { return; }
+        document.getElementById(targetId)?.scrollIntoView({behavior: 'instant', block: 'start'});
+      });
+    });
+  }
 })();

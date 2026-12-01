@@ -2,21 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="UltraWorld: Learning Interactive Ultrasound World Models from Untracked Clinical Videos with Acoustic Sampling Map.">
+  <meta name="description" content="UltraWorld: Learning Interactive Ultrasound World Models from Untracked Videos via Acoustic Sampling Map.">
   <title>UltraWorld | Interactive Ultrasound World Models</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bulma.min.css">
   <link rel="stylesheet" href="assets/vendor/astra.css">
-  <link rel="stylesheet" href="style.css?v=experiments-final-1">
-  <script src="app.js?v=experiments-final-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=paper-v2-1">
+  <script src="app.js?v=anchor-position-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#abstract">Skip to content</a>
 <main id="main">
 <section class="hero publication-header" id="top">
   <div class="hero-body"><div class="container is-max-desktop"><div class="columns is-centered"><div class="column has-text-centered">
-    <h1 class="title is-1 publication-title">UltraWorld: Learning Interactive Ultrasound World Models from Untracked Clinical Videos with Acoustic Sampling Map</h1>
+    <h1 class="title is-1 publication-title">UltraWorld: Learning Interactive Ultrasound World Models from Untracked Videos via Acoustic Sampling Map</h1>
     <div class="is-size-5 publication-authors">
       <span class="author-block">Keke Yang<sup>1,*</sup>,</span>
       <span class="author-block">Erqi Wang<sup>1,*</sup>,</span>
@@ -35,83 +37,247 @@
 </section>
 
 <section class="hero is-light is-small" aria-label="Generated ultrasound previews"><div class="hero-body"><div class="container">
-  <div class="preview-grid"><figure><video class="ambient-video" controls muted loop playsinline preload="none" poster="assets/posters/hero-slide.webp" src="assets/videos/hero-slide.mp4" aria-label="Slide: scanning action and UltraWorld prediction"></video><figcaption class="has-text-centered">Slide</figcaption></figure><figure><video class="ambient-video" controls muted loop playsinline preload="none" poster="assets/posters/hero-rock.webp" src="assets/videos/hero-rock.mp4" aria-label="Rock: scanning action and UltraWorld prediction"></video><figcaption class="has-text-centered">Rock</figcaption></figure><figure><video class="ambient-video" controls muted loop playsinline preload="none" poster="assets/posters/hero-depth.webp" src="assets/videos/hero-depth.mp4" aria-label="Depth adjustment: scanning action and UltraWorld prediction"></video><figcaption class="has-text-centered">Depth adjustment</figcaption></figure><figure><video class="ambient-video" controls muted loop playsinline preload="none" poster="assets/posters/hero-sweep.webp?v=198" src="assets/videos/hero-sweep.mp4?v=198" aria-label="Sweep: scanning action and UltraWorld prediction"></video><figcaption class="has-text-centered">Sweep</figcaption></figure></div>
+  <div class="preview-grid"><figure><video class="ambient-video" controls muted playsinline preload="none" poster="assets/posters/hero-slide.webp?v=neck-h49-055" src="assets/videos/hero-slide.mp4?v=neck-h49-055" aria-label="Slide: scanning action and UltraWorld prediction" width="720" height="360"></video><figcaption class="has-text-centered">Slide</figcaption></figure><figure><video class="ambient-video" controls muted playsinline preload="none" poster="assets/posters/hero-rock.webp?v=breast-phantom-h49-004" src="assets/videos/hero-rock.mp4?v=breast-phantom-h49-004" aria-label="Rock: scanning action and UltraWorld prediction" width="720" height="360"></video><figcaption class="has-text-centered">Rock</figcaption></figure><figure><video class="ambient-video" controls muted playsinline preload="none" poster="assets/posters/hero-depth.webp?v=breast-h17-170" src="assets/videos/hero-depth.mp4?v=breast-h17-170" aria-label="Depth adjustment: scanning action and UltraWorld prediction" width="720" height="360"></video><figcaption class="has-text-centered">Depth adjustment</figcaption></figure><figure><video class="ambient-video" controls muted playsinline preload="none" poster="assets/posters/hero-sweep.webp?v=limb-h17-029" src="assets/videos/hero-sweep.mp4?v=limb-h17-029" aria-label="Sweep: scanning action and UltraWorld prediction" width="720" height="360"></video><figcaption class="has-text-centered">Sweep</figcaption></figure></div>
   <p class="has-text-centered mt-4">Ultrasound futures predicted by <b>UltraWorld</b> from an initial observation and a sequence of scanning actions.</p>
 </div></div></section>
 
 <section class="section hero is-light method-section"><div class="container is-max-desktop">
-<div class="columns is-centered has-text-centered" id="abstract"><div class="column is-four-fifths"><h2 class="title is-3">Abstract</h2><div class="content has-text-justified"><p>World models can enable autonomous ultrasound scanning by predicting the outcomes of probe motions from local observations. Learning this action–observation relationship typically relies on synchronized video–pose pairs, which are costly to collect at scale and largely unavailable in routine clinical recordings. Reliable action following further requires modeling ultrasound’s cross-sectional sampling geometry.</p><p>We present <strong>UltraWorld</strong>, a self-distillation recipe that transfers priors from clinical ultrasound videos into interactive world models without real action annotations. Starting from clinical videos, we adapt a video foundation model into an ultrasound generator conditioned on reference images and anatomical masks. Anatomical masks sampled along programmable trajectories through 3D anatomy provide spatial guidance for synthesizing action–video pairs. We then use these synthetic pairs to self-distill the generator into a world model that predicts future observations from local observations and actions, without requiring anatomical masks or other 3D assets at inference time. To further improve action following, we introduce the <strong>Acoustic Sampling Map (AsMap)</strong>, which represents probe poses and imaging settings as pixel-wise 3D sampling positions, beam directions, and depths.</p><p>Experiments demonstrate improved prediction fidelity and action following. Across nine simulated closed-loop local planning episodes, UltraWorld reduces the mean final distance to the goal and orientation error by <strong>29% and 38%</strong>, respectively, compared with visual servoing.</p></div></div></div><div class="columns is-centered has-text-centered" id="method"><div class="column is-four-fifths"><h2 class="title is-3">Overview</h2><figure class="paper-figure "><a href="assets/figures/pipeline.webp" target="_blank" rel="noopener" aria-label="Open full-resolution image: Figure 2: UltraWorld framework"><img src="assets/figures/pipeline.webp" alt="Figure 2: UltraWorld framework" loading="lazy"></a><figcaption class="has-text-justified"><b>Learning interactive ultrasound world models without tracked clinical scans.</b> Routine clinical videos lack the synchronized probe poses needed for action supervision. UltraWorld learns visual and temporal priors from these videos, then uses anatomical masks sampled along programmable trajectories through 3D anatomy to synthesize action–video pairs. A shared video backbone transfers these priors to an AsMap-conditioned world model through self-distillation. The resulting model predicts future ultrasound observations from the current observation and prescribed scanning actions, without anatomical masks or 3D assets at inference.</figcaption></figure></div></div><div class="columns is-centered has-text-centered" id="asmap"><div class="column is-four-fifths"><h2 class="title is-3">Acoustic Sampling Map</h2><figure class="paper-figure "><a href="assets/figures/asmap.webp" target="_blank" rel="noopener" aria-label="Open full-resolution image: Figure 3: Acoustic Sampling Map"><img src="assets/figures/asmap.webp" alt="Figure 3: Acoustic Sampling Map" loading="lazy"></a><figcaption class="has-text-justified"><b>Acquisition-geometric parameterization.</b> AsMap resolves pose-only under-specification by jointly parameterizing probe pose T<sub>t</sub> and intrinsic acquisition parameters &kappa;<sub>t</sub> as a seven-channel, first-frame-relative sampling field, injected through token-aligned additive conditioning.</figcaption></figure>
-<figure class="paper-figure"><video id="asmap-video" class="method-video" controls muted loop playsinline preload="none" poster="assets/posters/asmap.webp?v=67161122aabe" src="assets/videos/asmap.mp4?v=67161122aabe" aria-label="Acoustic Sampling Map animation" aria-describedby="asmap-video-caption">Your browser does not support video. <a href="assets/videos/asmap.mp4?v=67161122aabe">Download the Acoustic Sampling Map video</a>.</video><figcaption id="asmap-video-caption" class="has-text-justified"><b>How scanning actions change the sampled anatomy.</b> The animation pairs the probe and B-mode cross-section with maps of sampling position, beam direction, and depth. AsMap makes the spatial effects of probe motion and imaging-depth adjustments explicit at each pixel, including sampling changes that can occur without a change in probe pose. This gives the world model geometric conditioning for predicting how ultrasound observations respond to scanning actions.</figcaption></figure>
-</div></div><div class="columns is-centered has-text-centered" id="distillation"><div class="column is-four-fifths"><h2 class="title is-3">Self-distillation</h2><figure class="paper-figure "><a href="assets/figures/distillation.webp" target="_blank" rel="noopener" aria-label="Open full-resolution image: Figure 4: Self-distillation recipe"><img src="assets/figures/distillation.webp" alt="Figure 4: Self-distillation recipe" loading="lazy"></a><figcaption class="has-text-justified"><b>Transferring clinical video priors to action-conditioned prediction.</b> A mask-conditioned ultrasound generator learns appearance and temporal priors, but requires anatomical guidance that is unavailable during interactive scanning. UltraWorld initializes the world model from this generator and replaces mask conditioning with AsMap while retaining the observation input. On synthesized action–video trajectories, it first trains the geometry encoder with the video backbone frozen, then jointly fine-tunes both. This transfers the learned priors to prediction from local observations and scanning actions, without requiring real video–pose pairs or anatomical masks at inference.</figcaption></figure></div></div>
+<div class="columns is-centered has-text-centered" id="abstract"><div class="column is-four-fifths"><h2 class="title is-3">Abstract</h2><div class="content has-text-justified"><p>World models can enable autonomous ultrasound scanning by predicting the outcomes of probe motions from local observations. Learning this action–observation relationship typically relies on synchronized video–pose pairs, which are costly to collect at scale and largely unavailable in routine clinical recordings. Reliable action following further requires modeling ultrasound’s cross-sectional sampling geometry.</p><p>We present <strong>UltraWorld</strong>, a self-distillation recipe that transfers priors from clinical ultrasound videos into interactive world models without real action annotations. Starting from clinical videos, we adapt a video foundation model into an ultrasound generator conditioned on reference images and anatomical masks. Anatomical masks sampled along programmable trajectories through 3D anatomy provide spatial guidance for synthesizing action–video pairs. We then use these synthetic pairs to self-distill the generator into a world model that predicts future observations from local observations and actions, without requiring anatomical masks or other 3D assets at inference time. To further improve action following, we introduce the <strong>Acoustic Sampling Map (AsMap)</strong>, which represents probe poses and imaging settings as pixel-wise 3D sampling positions, beam directions, and depths.</p><p>Zero-shot evaluation on real tracked ultrasound scans demonstrates the effectiveness of UltraWorld, reducing Motion Error by <strong>39.8–86.5%</strong> and improving Motion Direction Agreement by <strong>20.0–51.4 percentage points</strong> over the unadapted Wan2.1 baseline, without training on real video–pose pairs. We further demonstrate closed-loop robotic ultrasound planning in simulation across <strong>24 tasks</strong>, achieving a mean final position error of <strong>4.84 mm</strong>, a <strong>47.1% reduction</strong> over the strongest baseline.</p><p>Code: <a href="https://github.com/sephohi/UltraWorld" target="_blank" rel="noopener">https://github.com/sephohi/UltraWorld</a>.</p></div></div></div><div class="columns is-centered has-text-centered" id="method"><div class="column is-four-fifths"><h2 class="title is-3">Overview</h2><figure class="paper-figure "><a href="assets/figures/pipeline.webp" target="_blank" rel="noopener" aria-label="Open full-resolution image: Figure 2: UltraWorld framework"><img src="assets/figures/pipeline.webp" alt="Figure 2: UltraWorld framework" loading="lazy" width="1629" height="783"></a><figcaption class="has-text-justified"><b>Learning interactive ultrasound world models without tracked clinical scans.</b> Routine clinical videos lack the synchronized probe poses needed for action supervision. UltraWorld learns visual and temporal priors from these videos, then uses anatomical masks sampled along programmable trajectories through 3D anatomy to synthesize action–video pairs. A shared video backbone transfers these priors to an AsMap-conditioned world model through self-distillation. The resulting model predicts future ultrasound observations from the current observation and prescribed scanning actions, without anatomical masks or 3D assets at inference.</figcaption></figure></div></div><div class="columns is-centered has-text-centered" id="asmap"><div class="column is-four-fifths"><h2 class="title is-3">Acoustic Sampling Map</h2><figure class="paper-figure "><a href="assets/figures/asmap.webp" target="_blank" rel="noopener" aria-label="Open full-resolution image: Figure 3: Acoustic Sampling Map"><img src="assets/figures/asmap.webp" alt="Figure 3: Acoustic Sampling Map" loading="lazy" width="1297" height="571"></a><figcaption class="has-text-justified"><b>Acquisition-geometric parameterization.</b> AsMap resolves pose-only under-specification by jointly parameterizing probe pose T<sub>t</sub> and intrinsic acquisition parameters &kappa;<sub>t</sub> as a seven-channel, first-frame-relative sampling field, injected through token-aligned additive conditioning.</figcaption></figure>
+<figure class="paper-figure"><video id="asmap-video" class="method-video" controls muted playsinline preload="none" poster="assets/posters/asmap.webp?v=67161122aabe" src="assets/videos/asmap.mp4?v=67161122aabe" aria-label="Acoustic Sampling Map animation" aria-describedby="asmap-video-caption" width="1920" height="1080">Your browser does not support video. <a href="assets/videos/asmap.mp4?v=67161122aabe">Download the Acoustic Sampling Map video</a>.</video><figcaption id="asmap-video-caption" class="has-text-justified"><b>How scanning actions change the sampled anatomy.</b> The animation pairs the probe and B-mode cross-section with maps of sampling position, beam direction, and depth. AsMap makes the spatial effects of probe motion and imaging-depth adjustments explicit at each pixel, including sampling changes that can occur without a change in probe pose. This gives the world model geometric conditioning for predicting how ultrasound observations respond to scanning actions.</figcaption></figure>
+</div></div><div class="columns is-centered has-text-centered" id="distillation"><div class="column is-four-fifths"><h2 class="title is-3">Self-distillation</h2><figure class="paper-figure"><a href="assets/figures/distillation-v2.png" target="_blank" rel="noopener" aria-label="Open full-resolution Figure 4: Self-distillation for ultrasound world modeling"><img src="assets/figures/distillation-v2.png" alt="Figure 4: Backbone initialization, condition replacement, and two-stage adaptation" loading="lazy" width="1659" height="422"></a><figcaption class="has-text-justified"><b>Self-distillation for ultrasound world modeling.</b> The default training procedure consists of three steps: (1) <b>Backbone initialization:</b> initialize the world model from the learned video generator; (2) <b>Condition replacement:</b> replace anatomical-mask conditioning with AsMap conditioning while retaining the observation input; (3) <b>Two-stage adaptation:</b> train the geometry encoder with a frozen video backbone, then jointly fine-tune both. Both stages use synthesized action–video trajectories.</figcaption></figure></div></div>
 </div></section>
 
 <section class="section" id="demos"><div class="container is-max-desktop">
   <h2 class="title is-3 has-text-centered">Experiments</h2>
+  <nav class="experiment-nav" aria-label="Experiment sections">
+    <a href="#synthetic-scans">Synthetic scans</a>
+    <a href="#real-scans">Real scans</a>
+    <a href="#quantitative-comparisons">Quantitative comparisons</a>
+  </nav>
+  <section class="experiment-section" id="synthetic-scans" aria-labelledby="synthetic-heading">
+    <h3 id="synthetic-heading" class="title is-4 has-text-centered experiment-heading">Prediction on Synthetic Scans</h3>
 <div class="experiment-videos">
-<section class="operation-group" aria-labelledby="operation-slide"><h3 id="operation-slide" class="title is-4 has-text-centered">Slide</h3>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/slide-01.webp" src="assets/videos/slide-01.mp4" aria-label="Slide comparison">Your browser does not support video. <a href="assets/videos/slide-01.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/slide-02.webp" src="assets/videos/slide-02.mp4" aria-label="Slide comparison">Your browser does not support video. <a href="assets/videos/slide-02.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/slide-03.webp" src="assets/videos/slide-03.mp4" aria-label="Slide comparison">Your browser does not support video. <a href="assets/videos/slide-03.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/slide-04.webp" src="assets/videos/slide-04.mp4" aria-label="Slide comparison">Your browser does not support video. <a href="assets/videos/slide-04.mp4">Download clip</a></video></div></figure>
+<section class="operation-group" aria-labelledby="operation-slide"><h4 id="operation-slide" class="title is-5 has-text-centered">Slide</h4>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" controls muted playsinline preload="none" poster="assets/posters/slide-03.webp?v=breast-351" src="assets/videos/slide-03.mp4?v=breast-351" aria-label="Slide comparison" width="3928" height="720">Your browser does not support video. <a href="assets/videos/slide-03.mp4?v=breast-351">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" controls muted playsinline preload="none" poster="assets/posters/slide-05.webp?v=neck-970-full" src="assets/videos/slide-05.mp4?v=neck-970-full" aria-label="Slide comparison" width="3928" height="720">Your browser does not support video. <a href="assets/videos/slide-05.mp4?v=neck-970-full">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" controls muted playsinline preload="none" poster="assets/posters/slide-01.webp?v=breast-046" src="assets/videos/slide-01.mp4?v=breast-046" aria-label="Slide comparison" width="3928" height="720">Your browser does not support video. <a href="assets/videos/slide-01.mp4?v=breast-046">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" controls muted playsinline preload="none" poster="assets/posters/slide-02.webp?v=limb-469-full" src="assets/videos/slide-02.mp4?v=limb-469-full" aria-label="Slide comparison" width="3928" height="720">Your browser does not support video. <a href="assets/videos/slide-02.mp4?v=limb-469-full">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" controls muted playsinline preload="none" poster="assets/posters/slide-04.webp?v=neck-774" src="assets/videos/slide-04.mp4?v=neck-774" aria-label="Slide comparison" width="3928" height="720">Your browser does not support video. <a href="assets/videos/slide-04.mp4?v=neck-774">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" controls muted playsinline preload="none" poster="assets/posters/slide-06.webp?v=limb-404-full" src="assets/videos/slide-06.mp4?v=limb-404-full" aria-label="Slide comparison" width="3928" height="720">Your browser does not support video. <a href="assets/videos/slide-06.mp4?v=limb-404-full">Download clip</a></video></div></figure>
 </section>
-<section class="operation-group" aria-labelledby="operation-rock"><h3 id="operation-rock" class="title is-4 has-text-centered">Rock</h3>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/rock-01.webp" src="assets/videos/rock-01.mp4" aria-label="Rock comparison">Your browser does not support video. <a href="assets/videos/rock-01.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/rock-02.webp" src="assets/videos/rock-02.mp4" aria-label="Rock comparison">Your browser does not support video. <a href="assets/videos/rock-02.mp4">Download clip</a></video></div></figure>
+<section class="operation-group" aria-labelledby="operation-rock"><h4 id="operation-rock" class="title is-5 has-text-centered">Rock</h4>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/rock-01.webp?v=breast-229" src="assets/videos/rock-01.mp4?v=breast-229" aria-label="Rock comparison">Your browser does not support video. <a href="assets/videos/rock-01.mp4?v=breast-229">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/rock-02.webp?v=breast-322" src="assets/videos/rock-02.mp4?v=breast-322" aria-label="Rock comparison">Your browser does not support video. <a href="assets/videos/rock-02.mp4?v=breast-322">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/rock-03.webp?v=limb-681" src="assets/videos/rock-03.mp4?v=limb-681" aria-label="Rock comparison">Your browser does not support video. <a href="assets/videos/rock-03.mp4?v=limb-681">Download clip</a></video></div></figure>
 </section>
-<section class="operation-group" aria-labelledby="operation-sweep"><h3 id="operation-sweep" class="title is-4 has-text-centered">Sweep</h3>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/sweep-03.webp" src="assets/videos/sweep-03.mp4" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-03.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/sweep-02.webp" src="assets/videos/sweep-02.mp4" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-02.mp4">Download clip</a></video></div></figure>
-
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/sweep-01.webp" src="assets/videos/sweep-01.mp4" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-01.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/sweep-04.webp?v=sweep-label-1" src="assets/videos/sweep-04.mp4?v=sweep-label-1" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-04.mp4?v=sweep-label-1">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/sweep-05.webp?v=sweep-label-1" src="assets/videos/sweep-05.mp4?v=sweep-label-1" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-05.mp4?v=sweep-label-1">Download clip</a></video></div></figure>
+<section class="operation-group" aria-labelledby="operation-sweep"><h4 id="operation-sweep" class="title is-5 has-text-centered">Sweep</h4>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/sweep-01.webp?v=limb-489-curated" src="assets/videos/sweep-01.mp4?v=limb-489-curated" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-01.mp4?v=limb-489-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/sweep-02.webp?v=limb-609-curated" src="assets/videos/sweep-02.mp4?v=limb-609-curated" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-02.mp4?v=limb-609-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/sweep-03.webp?v=limb-611-curated" src="assets/videos/sweep-03.mp4?v=limb-611-curated" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-03.mp4?v=limb-611-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep comparison; scroll horizontally on small screens"><video class="comparison-video native-aspect" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/sweep-04.webp?v=neck-838-full" src="assets/videos/sweep-04.mp4?v=neck-838-full" aria-label="Sweep comparison">Your browser does not support video. <a href="assets/videos/sweep-04.mp4?v=neck-838-full">Download clip</a></video></div></figure>
 </section>
-<section class="operation-group" aria-labelledby="operation-zoom_in"><h3 id="operation-zoom_in" class="title is-4 has-text-centered">Depth adjustment</h3>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Depth adjustment comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/depth-adjustment-01.webp" src="assets/videos/depth-adjustment-01.mp4" aria-label="Depth adjustment comparison">Your browser does not support video. <a href="assets/videos/depth-adjustment-01.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Depth adjustment comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/depth-adjustment-02.webp" src="assets/videos/depth-adjustment-02.mp4" aria-label="Depth adjustment comparison">Your browser does not support video. <a href="assets/videos/depth-adjustment-02.mp4">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Depth adjustment comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/depth-adjustment-03.webp" src="assets/videos/depth-adjustment-03.mp4" aria-label="Depth adjustment comparison">Your browser does not support video. <a href="assets/videos/depth-adjustment-03.mp4">Download clip</a></video></div></figure>
-
+<section class="operation-group" aria-labelledby="operation-zoom_in"><h4 id="operation-zoom_in" class="title is-5 has-text-centered">Depth adjustment</h4>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Depth adjustment comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/depth-adjustment-01.webp?v=breast-170-curated" src="assets/videos/depth-adjustment-01.mp4?v=breast-170-curated" aria-label="Depth adjustment comparison">Your browser does not support video. <a href="assets/videos/depth-adjustment-01.mp4?v=breast-170-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Depth adjustment comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/depth-adjustment-02.webp?v=neck-895-curated" src="assets/videos/depth-adjustment-02.mp4?v=neck-895-curated" aria-label="Depth adjustment comparison">Your browser does not support video. <a href="assets/videos/depth-adjustment-02.mp4?v=neck-895-curated">Download clip</a></video></div></figure>
 </section>
 
-<section class="operation-group" aria-labelledby="operation-revisit"><h3 id="operation-revisit" class="title is-4 has-text-centered">Revisit</h3>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/revisit-03.webp?v=revisit-label-1" src="assets/videos/revisit-03.mp4?v=revisit-label-1" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-03.mp4?v=revisit-label-1">Download clip</a></video></div></figure>
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/revisit-01.webp?v=revisit-label-1" src="assets/videos/revisit-01.mp4?v=revisit-label-1" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-01.mp4?v=revisit-label-1">Download clip</a></video></div></figure>
-
-<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" controls muted playsinline preload="none" poster="assets/posters/revisit-02.webp?v=roundtrip-restored-1" src="assets/videos/revisit-02.mp4?v=roundtrip-restored-1" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-02.mp4?v=roundtrip-restored-1">Download clip</a></video></div></figure>
-
+<section class="operation-group" aria-labelledby="operation-revisit"><h4 id="operation-revisit" class="title is-5 has-text-centered">Revisit</h4>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/revisit-03.webp?v=breast-294-curated" src="assets/videos/revisit-03.mp4?v=breast-294-curated" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-03.mp4?v=breast-294-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/revisit-01.webp?v=breast-151-curated" src="assets/videos/revisit-01.mp4?v=breast-151-curated" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-01.mp4?v=breast-151-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/revisit-02.webp?v=breast-250-curated" src="assets/videos/revisit-02.mp4?v=breast-250-curated" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-02.mp4?v=breast-250-curated">Download clip</a></video></div></figure>
+<figure class="experiment-clip"><div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit comparison; scroll horizontally on small screens"><video class="comparison-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/revisit-04.webp?v=breast-299-curated" src="assets/videos/revisit-04.mp4?v=breast-299-curated" aria-label="Revisit comparison">Your browser does not support video. <a href="assets/videos/revisit-04.mp4?v=breast-299-curated">Download clip</a></video></div></figure>
 </section>
 </div>
-  <div id="results" class="result-block"><h3 class="subtitle has-text-centered">Quantitative comparisons</h3>
-<figure class="paper-figure paper-table"><a href="assets/figures/table-1.png?v=clean" target="_blank" rel="noopener" aria-label="Open full-resolution image: Table 1, original paper screenshot: comparison of action-conditioning representations"><img src="assets/figures/table-1.png?v=clean" alt="Table 1, original paper screenshot: comparison of action-conditioning representations" loading="lazy"></a></figure></div>
+  </section>
+  <section class="experiment-section" id="real-scans" aria-labelledby="real-heading">
+    <h3 id="real-heading" class="title is-4 has-text-centered experiment-heading">Zero-shot Transfer to Real Scans</h3>
+    <div class="experiment-videos">
+    <section class="operation-group" aria-labelledby="real-sweep-heading">
+      <h4 id="real-sweep-heading" class="title is-5 has-text-centered">Sweep</h4>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Limb · Sweep comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-recorded-scan-limb-029.webp" src="assets/videos/zeroshot-recorded-scan-limb-029.mp4" aria-label="Zero-shot Limb · Sweep: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-recorded-scan-limb-029.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Limb</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Neck · Sweep comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-sweep-neck-008.webp" src="assets/videos/zeroshot-sweep-neck-008.mp4" aria-label="Zero-shot Neck · Sweep: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-sweep-neck-008.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Neck · Sweep comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-sweep-neck-018.webp" src="assets/videos/zeroshot-sweep-neck-018.mp4" aria-label="Zero-shot Neck · Sweep: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-sweep-neck-018.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Limb · Sweep comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-recorded-scan-limb-052.webp" src="assets/videos/zeroshot-recorded-scan-limb-052.mp4" aria-label="Zero-shot Limb · Sweep: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-recorded-scan-limb-052.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Limb</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Limb · Sweep comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-recorded-scan-limb-087.webp" src="assets/videos/zeroshot-recorded-scan-limb-087.mp4" aria-label="Zero-shot Limb · Sweep: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-recorded-scan-limb-087.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Limb</figcaption>
+      </figure>
+    </section>
+    <section class="operation-group" aria-labelledby="real-revisit-heading">
+      <h4 id="real-revisit-heading" class="title is-5 has-text-centered">Revisit</h4>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Breast phantom · Revisit comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-revisit-breast-phantom-014.webp" src="assets/videos/zeroshot-revisit-breast-phantom-014.mp4" aria-label="Zero-shot Breast phantom · Revisit: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-revisit-breast-phantom-014.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Breast phantom</figcaption>
+      </figure>
+    </section>
+    <section class="operation-group" aria-labelledby="real-slide-heading">
+      <h4 id="real-slide-heading" class="title is-5 has-text-centered">Slide</h4>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Neck · Slide comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-slide-neck-055.webp" src="assets/videos/zeroshot-slide-neck-055.mp4" aria-label="Zero-shot Neck · Slide: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-slide-neck-055.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Breast phantom · Slide comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-slide-breast-phantom-008.webp" src="assets/videos/zeroshot-slide-breast-phantom-008.mp4" aria-label="Zero-shot Breast phantom · Slide: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-slide-breast-phantom-008.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Breast phantom</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Breast phantom · Slide comparison; scroll horizontally on small screens">
+          <video class="comparison-video real-comparison-video" width="2616" height="720" controls muted playsinline preload="none" poster="assets/posters/zeroshot-slide-breast-phantom-020.webp" src="assets/videos/zeroshot-slide-breast-phantom-020.mp4" aria-label="Zero-shot Breast phantom · Slide: action, Wan2.1, UltraWorld, and ground truth">Your browser does not support video. <a href="assets/videos/zeroshot-slide-breast-phantom-020.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Breast phantom</figcaption>
+      </figure>
+    </section>
+    </div>
+  </section>
+  <section class="experiment-section" id="quantitative-comparisons" aria-labelledby="quantitative-heading">
+    <h3 id="quantitative-heading" class="title is-4 has-text-centered experiment-heading">Quantitative comparisons</h3>
+    <figure class="paper-figure paper-table">
+      <a href="assets/figures/table-1-v2.png" target="_blank" rel="noopener" aria-label="Open full-resolution Table 1: Comparison of action-conditioning representations across anatomical domains"><img src="assets/figures/table-1-v2.png" alt="Table 1: Prediction fidelity and action-following results for Fourier Enc., MLP Enc., PRoPE, and AsMap across breast, neck, and lower-limb ultrasound" loading="lazy" width="1665" height="935"></a>
+    </figure>
+    <figure class="paper-figure paper-table">
+      <a href="assets/figures/table-3-v2.png" target="_blank" rel="noopener" aria-label="Open full-resolution Table 3: Zero-shot transfer evaluation on real tracked ultrasound"><img src="assets/figures/table-3-v2.png" alt="Table 3: Zero-shot comparison of Wan2.1 and AsMap on breast phantom, neck, and lower-limb scans" loading="lazy" width="1665" height="521"></a>
+    </figure>
+  </section>
 </div></section>
 
 <section class="section" id="analysis"><div class="container is-max-desktop">
   <h2 class="title is-3 has-text-centered">Analysis</h2>
-  <h3 class="subtitle has-text-centered">Parameter comparison</h3>
-<figure class="paper-figure paper-table"><a href="assets/figures/table-4.png" target="_blank" rel="noopener" aria-label="Open full-resolution image: Appendix Table 4, action encoder architectures and parameter counts"><img src="assets/figures/table-4.png" alt="Appendix Table 4: action encoder architectures and parameter counts" loading="lazy"></a></figure>
-  <div class="result-block"><h3 class="subtitle has-text-centered">Generalization to real clinical ultrasound</h3>
-<figure class="paper-figure paper-table clinical-table"><a href="assets/figures/table-3.png" target="_blank" rel="noopener" aria-label="Open full-resolution image: Table 3, original paper screenshot: BUSI and BUV zero-action and round-trip consistency"><img src="assets/figures/table-3.png" alt="Table 3, original paper screenshot: BUSI and BUV zero-action and round-trip consistency" loading="lazy"></a></figure>
-  <p class="content has-text-justified">Unseen initial frames from patient-held-out BUV and independent BUSI evaluate zero-action stability and round-trip recovery consistency. These experiments do not use paired real future sequences.</p></div>
+  <section id="long-horizon" class="experiment-section" aria-labelledby="long-horizon-heading">
+    <h3 id="long-horizon-heading" class="title is-4 has-text-centered">Long-Horizon Prediction</h3>
+    <div class="experiment-videos">
+    <section class="operation-group" aria-labelledby="long-synthetic-heading">
+      <h4 id="long-synthetic-heading" class="title is-5 has-text-centered">Synthetic scans</h4>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide · Limb comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="1960" height="720" controls muted playsinline preload="none" poster="assets/posters/long-synthetic-slide-limb-009.webp" src="assets/videos/long-synthetic-slide-limb-009.mp4" aria-label="Long-horizon prediction: Slide · Limb">Your browser does not support video. <a href="assets/videos/long-synthetic-slide-limb-009.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Slide · Limb</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock · Limb comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="1960" height="720" controls muted playsinline preload="none" poster="assets/posters/long-synthetic-rock-limb-006.webp" src="assets/videos/long-synthetic-rock-limb-006.mp4" aria-label="Long-horizon prediction: Rock · Limb">Your browser does not support video. <a href="assets/videos/long-synthetic-rock-limb-006.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Rock · Limb</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Sweep · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="1960" height="720" controls muted playsinline preload="none" poster="assets/posters/long-synthetic-neck-sweep.webp" src="assets/videos/long-synthetic-neck-sweep.mp4" aria-label="Long-horizon prediction: Sweep · Neck">Your browser does not support video. <a href="assets/videos/long-synthetic-neck-sweep.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Sweep · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Fan · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="1960" height="720" controls muted playsinline preload="none" poster="assets/posters/long-synthetic-fan-neck-012.webp" src="assets/videos/long-synthetic-fan-neck-012.mp4" aria-label="Long-horizon prediction: Fan · Neck">Your browser does not support video. <a href="assets/videos/long-synthetic-fan-neck-012.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Fan · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Rotation · Breast comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="1960" height="720" controls muted playsinline preload="none" poster="assets/posters/long-synthetic-rotation-breast-004.webp" src="assets/videos/long-synthetic-rotation-breast-004.mp4" aria-label="Long-horizon prediction: Rotation · Breast">Your browser does not support video. <a href="assets/videos/long-synthetic-rotation-breast-004.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Rotation · Breast</figcaption>
+      </figure>
+    </section>
+    <section class="operation-group" aria-labelledby="long-real-heading">
+      <h4 id="long-real-heading" class="title is-5 has-text-centered">Real scans</h4>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Slide · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-neck-slide.webp" src="assets/videos/long-real-neck-slide.mp4" aria-label="Long-horizon prediction: Slide · Neck">Your browser does not support video. <a href="assets/videos/long-real-neck-slide.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Slide · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock · Breast phantom comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-rock-breast-phantom-004.webp" src="assets/videos/long-real-rock-breast-phantom-004.mp4" aria-label="Long-horizon prediction: Rock · Breast phantom">Your browser does not support video. <a href="assets/videos/long-real-rock-breast-phantom-004.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Rock · Breast phantom</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock · Breast phantom comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-rock-breast-phantom-017.webp" src="assets/videos/long-real-rock-breast-phantom-017.mp4" aria-label="Long-horizon prediction: Rock · Breast phantom">Your browser does not support video. <a href="assets/videos/long-real-rock-breast-phantom-017.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Rock · Breast phantom</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Rock · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-rock-neck-013.webp" src="assets/videos/long-real-rock-neck-013.mp4" aria-label="Long-horizon prediction: Rock · Neck">Your browser does not support video. <a href="assets/videos/long-real-rock-neck-013.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Rock · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Fan · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-fan-neck-010.webp" src="assets/videos/long-real-fan-neck-010.mp4" aria-label="Long-horizon prediction: Fan · Neck">Your browser does not support video. <a href="assets/videos/long-real-fan-neck-010.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Fan · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Fan · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-fan-neck-020.webp" src="assets/videos/long-real-fan-neck-020.mp4" aria-label="Long-horizon prediction: Fan · Neck">Your browser does not support video. <a href="assets/videos/long-real-fan-neck-020.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Fan · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Fan · Neck comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-fan-neck-051.webp" src="assets/videos/long-real-fan-neck-051.mp4" aria-label="Long-horizon prediction: Fan · Neck">Your browser does not support video. <a href="assets/videos/long-real-fan-neck-051.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Fan · Neck</figcaption>
+      </figure>
+      <figure class="experiment-clip">
+        <div class="comparison-scroll" tabindex="0" role="region" aria-label="Revisit · Breast phantom comparison; scroll horizontally on small screens">
+          <video class="comparison-video long-horizon-video" width="3928" height="720" controls muted playsinline preload="none" poster="assets/posters/long-real-revisit-breast-phantom-014.webp" src="assets/videos/long-real-revisit-breast-phantom-014.mp4" aria-label="Long-horizon prediction: Revisit · Breast phantom">Your browser does not support video. <a href="assets/videos/long-real-revisit-breast-phantom-014.mp4">Download clip</a>.</video>
+        </div>
+        <figcaption class="has-text-centered">Revisit · Breast phantom</figcaption>
+      </figure>
+    </section>
+    </div>
+  </section>
+  <figure class="paper-figure paper-table analysis-details" id="action-encoder-table">
+    <a href="assets/figures/table-5-v2.png" target="_blank" rel="noopener" aria-label="Open full-resolution Table 5: Architectures of token-level action encoders"><img src="assets/figures/table-5-v2.png" alt="Table 5: Architectures and parameter counts of Fourier Enc., MLP Enc., matched MLP Enc., PRoPE, and AsMap action encoders" loading="lazy" width="1648" height="528"></a>
+  </figure>
 </div></section>
 
-<section class="section" id="planning"><div class="container is-max-desktop">
-  <h2 class="title is-3 has-text-centered">Applications</h2>
-  <h3 class="subtitle has-text-centered">Robotic Ultrasound Planning</h3>
-<figure class="paper-figure "><a href="assets/figures/planning.webp" target="_blank" rel="noopener" aria-label="Open full-resolution image: Figure 8: Closed-loop robotic ultrasound planning"><img src="assets/figures/planning.webp" alt="Figure 8: Closed-loop robotic ultrasound planning" loading="lazy"></a><figcaption class="has-text-justified"><b>Closed-loop planning in simulation.</b> UltraWorld imagines candidate futures for model predictive control with the cross-entropy method. Only the first optimized action is executed before replanning from the new observation.</figcaption></figure>
+<section class="section" id="planning" aria-labelledby="applications-heading"><div class="container is-max-desktop">
+  <h2 id="applications-heading" class="title is-3 has-text-centered">Applications</h2>
+  <h3 class="title is-4 has-text-centered">Robotic Ultrasound Planning</h3>
+  <figure class="paper-figure planning-example">
+    <div class="comparison-scroll" tabindex="0" role="region" aria-label="Lower-limb planning comparison; scroll horizontally on small screens">
+      <video class="planning-video" width="2304" height="440" controls muted playsinline preload="none" poster="assets/posters/planning-limb-02.webp" src="assets/videos/planning-limb-02.mp4" aria-label="Lower-limb planning: Goal, UltraWorld(Ours), Fourier Enc., Online Jacobian, MLP Enc., and PRoPE" aria-describedby="planning-video-caption">Your browser does not support video. <a href="assets/videos/planning-limb-02.mp4">Download the planning video</a>.</video>
+    </div>
+    <figcaption id="planning-video-caption" class="has-text-centered"><b>Goal-directed planning in lower-limb ultrasound.</b> Each second shows one executed command; stopped methods hold their final observation.</figcaption>
+  </figure>
+  <figure class="paper-figure planning-figure">
+    <a href="assets/figures/planning-v2.png" target="_blank" rel="noopener" aria-label="Open full-resolution Figure 8: Closed-loop ultrasound planning with UltraWorld"><img src="assets/figures/planning-v2.png" alt="Figure 8: Model rollouts, simulation observations, robot poses, and distance to the goal during closed-loop ultrasound planning" loading="lazy" width="1074" height="539"></a>
+  </figure>
 </div></section>
 
-<section class="section" id="citation"><div class="container is-max-desktop content">
-  <h2 class="title">BibTeX</h2>
-  <pre><code id="bibtex">@misc{yang2026ultraworld,
-  title={UltraWorld: Learning Interactive Ultrasound World Models
-         from Untracked Clinical Videos with Acoustic Sampling Map},
-  author={Yang, Keke and Wang, Erqi and Guan, Sainan and Ren, Hongliang},
-  year={2026},
-  note={Preprint. Under review.}
-}</code></pre>
-  <button id="copy-citation" class="button is-small" type="button">Copy citation</button>
-  <p id="copy-status" class="help" role="status" aria-live="polite">Citation for the supplied preprint.</p>
-</div></section>
 </main>
 </body>
 </html>
