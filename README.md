@@ -2,7 +2,7 @@
 
 Project website: https://ultraworld-project.github.io/
 
-This independent public site includes the latest abstract, method figures, synthetic and zero-shot video comparisons, quantitative tables, long-horizon analysis, and planning application. Author information and Paper/arXiv links are retained from this repository's public version. The Paper button links to `assets/UltraWorld.pdf`.
+This independent public site includes the latest abstract, method figures, synthetic and zero-shot video comparisons, quantitative tables, long-horizon analysis, and planning application. Author information and the arXiv link are retained from this repository's public version.
 
 ## Development
 
